@@ -1,6 +1,10 @@
 { pkgs, ... }:
 
 {
+  imports = [
+    ./modules/pi.nix
+  ];
+
   home.username = "nixos";
   home.homeDirectory = "/home/nixos";
 
@@ -13,7 +17,6 @@
     jq
     yq-go
     btop
-    fzf
     lazygit
     gh
     fastfetch
@@ -24,6 +27,13 @@
     age
     ssh-to-age
     pre-commit
+  ];
+
+  home.sessionPath = [
+    "/mnt/c/Windows/System32"
+    "/mnt/c/Windows/System32/WindowsPowerShell/v1.0"
+    "/mnt/c/Users/dgaddis/AppData/Local/Microsoft/WindowsApps"
+    "/mnt/c/Users/dgaddis/AppData/Local/Programs/Microsoft VS Code/bin"
   ];
 
   programs.home-manager.enable = true;
@@ -53,8 +63,11 @@
 
     shellAliases = {
       cat = "bat";
-      rebuild = "sudo nixos-rebuild switch --flake ~/dotfiles#wsl";
     };
+
+    initContent = ''
+      eval "$(just --completions zsh)"
+    '';
   };
 
   programs.starship.enable = true;

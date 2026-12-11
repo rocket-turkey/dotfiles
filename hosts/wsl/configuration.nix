@@ -3,6 +3,10 @@
 {
   wsl.enable = true;
   wsl.defaultUser = "nixos";
+  wsl.interop = {
+    register = true;
+    includePath = true;
+  };
 
   networking.hostName = "nixos-wsl";
 
@@ -29,6 +33,8 @@
   ];
 
   programs.zsh.enable = true;
+  programs.nix-ld.enable = true;
+
   users.users.nixos.shell = pkgs.zsh;
 
   system.stateVersion = "26.11";
