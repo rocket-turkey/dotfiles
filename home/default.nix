@@ -19,6 +19,11 @@
     fastfetch
     just
     uv
+    gitleaks
+    sops
+    age
+    ssh-to-age
+    pre-commit
   ];
 
   programs.home-manager.enable = true;

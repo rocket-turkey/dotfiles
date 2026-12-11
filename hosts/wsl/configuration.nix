@@ -32,4 +32,21 @@
   users.users.nixos.shell = pkgs.zsh;
 
   system.stateVersion = "26.11";
+
+  sops = {
+    defaultSopsFile = ../../secrets/secrets.yaml;
+    defaultSopsFormat = "yaml";
+
+    age = {
+      keyFile = "/home/nixos/.config/sops/age/keys.txt";
+      sshKeyPaths = [];
+    };
+
+    secrets = {
+      example_secret = {
+        owner = "nixos";
+        mode = "0400";
+      };
+    };
+  };
 }

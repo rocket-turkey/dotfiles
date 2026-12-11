@@ -1,0 +1,47 @@
+# Nix build outputs
+result
+result-*
+
+# Direnv
+.direnv/
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Editors
+*.swp
+*.swo
+.idea/
+
+# Backups
+*.bak
+*.tar
+*.vhdx
+
+# Encryption private keys
+keys.txt
+*.agekey
+*.pem
+*.key
+*.pfx
+
+# Secrets: deny by default
+secrets/*
+!secrets/secrets.yaml
+
+# Unencrypted credentials
+*.decrypted
+*.plaintext
+.env
+.env.*
+!.env.example
+credentials.json
+tokens.json
+
+# Secret scanning reports
+gitleaks-report.json
+
+# SSH and GPG
+.ssh/
+.gnupg/

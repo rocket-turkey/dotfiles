@@ -13,9 +13,14 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { nixpkgs, nixos-wsl, home-manager, ... }: {
+  outputs = { nixpkgs, nixos-wsl, home-manager, sops-nix, ... }: {
     nixosConfigurations.wsl = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
 
@@ -29,6 +34,8 @@
           home-manager.useUserPackages = true;
           home-manager.users.nixos = import ./home/default.nix;
         }
+
+        sops-nix.nixosModules.sops
       ];
     };
   };
