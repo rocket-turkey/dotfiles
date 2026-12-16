@@ -35,6 +35,8 @@
   programs.zsh.enable = true;
   programs.nix-ld.enable = true;
 
+  virtualisation.docker.enable = true;
+  users.users.nixos.extraGroups = [ "docker" ];
   users.users.nixos.shell = pkgs.zsh;
 
   system.stateVersion = "26.11";
