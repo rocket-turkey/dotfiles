@@ -60,9 +60,19 @@ optimize:
 
 # ── Windows ─────────────────────────────────
 
-# Install Windows applications
-windows:
-    powershell.exe -NoProfile -File "$(wslpath -w '{{repo}}/windows/bootstrap.ps1')"
+# Install the Windows tools managed by this repo
+windows: docker-launcher
+
+# Build the PowerShell Docker launcher for NixOS
+docker-launcher:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    # Windows PowerShell treats the WSL share as a remote script location.
+    temp=$(powershell.exe -NoProfile -NonInteractive -Command '[IO.Path]::GetTempPath()' | tr -d '\r')
+    build=$(mktemp -d "$(wslpath -u "$temp")/docker-launcher.XXXXXXXX")
+    trap 'rm -f "$build/docker-wsl.cs" "$build/install-docker-launcher.ps1"; rmdir "$build"' EXIT
+    cp windows/{docker-wsl.cs,install-docker-launcher.ps1} "$build/"
+    powershell.exe -NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -File "$(wslpath -w "$build/install-docker-launcher.ps1")"
 
 # Upgrade Windows applications
 windows-update:
