@@ -32,6 +32,15 @@
     vim
   ];
 
+  programs.ssh = {
+    startAgent = true;
+    extraConfig = ''
+      Host github.com
+        AddKeysToAgent yes
+      Host *
+    '';
+  };
+
   programs.zsh.enable = true;
   programs.nix-ld.enable = true;
 
